@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حفل حنة هشام وإيمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #071a18;
+      --bg-mid: #0e332f;
+      --card-bg: rgba(10, 34, 31, 0.88);
+      --accent: #d9b07c;
+      --accent-light: #f5dfb8;
+      --accent-dark: #9c7242;
+      --paper-light: #fbf5ea;
+      --paper-dark: #e4d2b4;
+      --ink-dark: #0d2a27;
+      --text-light: #f7f4ec;
+      --text-muted: #c8dcd8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", sans-serif;
+      color: var(--text-light);
+      background:
+        radial-gradient(circle at 50% 0%, #1c5850 0%, var(--bg-mid) 46%, var(--bg-deep) 100%);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      box-shadow: 0 0 9px var(--accent-light);
+      animation: twinkle var(--dur, 3s) infinite ease-in-out alternate;
+      opacity: 0.3;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.3); }
+    }
+
+    #musicToggleBtn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      background: rgba(7, 26, 24, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--accent-light);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: "Cairo", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #musicToggleBtn:active {
+      transform: scale(0.95);
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--accent);
+      border-radius: 36px 190px 36px 190px;
+      padding: 46px 22px 32px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 26px 62px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 6px rgba(217, 176, 124, 0.1),
+        0 0 36px rgba(217, 176, 124, 0.15);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(245, 223, 184, 0.34);
+      border-radius: 28px 180px 28px 180px;
+      pointer-events: none;
+    }
+
+    .bismillah {
+      font-family: "Amiri", serif;
+      font-size: 1.15rem;
+      color: var(--accent-light);
+      margin-bottom: 10px;
+    }
+
+    .verse {
+      font-family: "Amiri", serif;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
+
+    .event-badge {
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 176, 124, 0.55);
+      background: rgba(217, 176, 124, 0.14);
+      color: var(--accent-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .names {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 2.5rem;
+      line-height: 1.45;
+      background: linear-gradient(135deg, #fff5de 0%, var(--accent) 52%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 6px 0 12px;
+    }
+
+    .ampersand {
+      font-size: 1.8rem;
+      color: var(--accent-light);
+      margin: 0 8px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 16px;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .divider span {
+      height: 1px;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .families {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .countdown-title {
+      font-size: 0.82rem;
+      color: var(--accent-light);
+      margin-bottom: 8px;
+      opacity: 0.92;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .time-box {
+      background: rgba(5, 20, 18, 0.72);
+      border: 1px solid rgba(217, 176, 124, 0.42);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .time-box .num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1.2;
+    }
+
+    .time-box .lbl {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .details-box {
+      background: rgba(6, 24, 22, 0.65);
+      border: 1px solid rgba(217, 176, 124, 0.34);
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-row {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .detail-row strong {
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: "Cairo", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 55%, var(--accent-dark) 100%);
+      color: var(--ink-dark);
+      box-shadow: 0 8px 20px rgba(217, 176, 124, 0.26);
+    }
+
+    .btn-outline {
+      background: rgba(217, 176, 124, 0.1);
+      color: var(--accent-light);
+      border: 1.5px solid var(--accent);
+    }
+
+    .footer-note {
+      font-family: "Amiri", serif;
+      font-size: 1.05rem;
+      color: var(--accent-light);
+      margin-top: 6px;
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: rgba(200, 220, 216, 0.74);
+      margin-top: 6px;
+    }
+
+    /* شاشة الظرف الافتتاحية — هوية زمردية وشامبانيا */
+    #envelopeIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1d5d54 0%, #0e332f 48%, #071a18 100%);
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    #envelopeIntro.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-title {
+      color: var(--accent-light);
+      font-family: "Amiri", serif;
+      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      text-align: center;
+      text-shadow: 0 2px 14px rgba(217, 176, 124, 0.28);
+    }
+
+    #openEnvelope {
+      position: relative;
+      width: min(82vw, 340px);
+      height: 220px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 900px;
+      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.52));
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1b524a, #0b2623 75%);
+      overflow: hidden;
+    }
+
+    .envelope-back::before,
+    .envelope-back::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      width: 0;
+      height: 0;
+      border-top: 112px solid transparent;
+    }
+
+    .envelope-back::before {
+      left: 0;
+      border-right: 168px solid #133f39;
+    }
+
+    .envelope-back::after {
+      right: 0;
+      border-left: 168px solid #184a43;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(145deg, #276e63, #0e332f);
+      border: 2px solid var(--accent);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      backface-visibility: hidden;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      z-index: 2;
+      left: 9%;
+      top: 12px;
+      width: 82%;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 76px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: linear-gradient(160deg, var(--paper-light), var(--paper-dark));
+      color: var(--ink-dark);
+      font-family: "Aref Ruqaa", serif;
+      font-size: 1.8rem;
+      box-shadow: inset 0 0 0 5px rgba(156, 114, 66, 0.14);
+      transition: transform 0.8s ease;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 82px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 2px solid var(--accent-light);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), var(--accent-dark));
+      color: var(--ink-dark);
+      font-size: 1.45rem;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #openEnvelope:active { transform: scale(0.98); }
+    #openEnvelope.opening .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    #openEnvelope.opening .envelope-letter { transform: translateY(-105px); }
+    #openEnvelope.opening .envelope-seal { opacity: 0; transform: translate(-50%, 12px) scale(0.7); }
+
+    .intro-hint {
+      color: rgba(245, 223, 184, 0.9);
+      font-family: "Cairo", sans-serif;
+      font-size: 0.9rem;
+      text-align: center;
+      animation: hintPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 380px) {
+      #openEnvelope { height: 195px; }
+      .envelope-back::before { border-right-width: 140px; border-top-width: 100px; }
+      .envelope-back::after { border-left-width: 140px; border-top-width: 100px; }
+      .envelope-flap { height: 100px; }
+      .envelope-letter { height: 168px; }
+      .envelope-seal { top: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="envelopeIntro" aria-label="افتح دعوة حفل الحنة">
+    <div class="intro-title">دعوة خاصة من هشام وإيمان</div>
+    <button id="openEnvelope" type="button" aria-label="اضغط لفتح الظرف وتشغيل الموسيقى">
+      <span class="envelope-back"></span>
+      <span class="envelope-letter">هشام <span style="font-size:1.25rem; margin:0 7px;">و</span> إيمان</span>
+      <span class="envelope-flap"></span>
+      <span class="envelope-seal">✦</span>
+    </button>
+    <div class="intro-hint">اضغط على الظرف لفتح الدعوة والاستماع للموسيقى</div>
+  </div>
+
+  <div class="stars" id="stars"></div>
+
+  <audio id="bgMusic" loop autoplay muted preload="auto" playsinline></audio>
+  <button id="musicToggleBtn" type="button" onclick="toggleMusic(event)">
+    🔇 تشغيل الصوت
+  </button>
+
+  <main class="wrapper">
+    <section class="card" id="invitationCard">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="verse">
+        «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»
+      </div>
+
+      <div class="event-badge">دعوة حفل حنّة</div>
+
+      <h1 class="names">
+        <span id="groomName">هشام</span>
+        <span class="ampersand">و</span>
+        <span id="brideName">إيمان</span>
+      </h1>
+
+      <div class="divider"><span></span>✦<span></span></div>
+
+      <p class="families" id="familiesText">
+        تتشرف العائلتان بدعوتكم لحضور حفل حنة
+      </p>
+
+      <div class="countdown-title">العدّ التنازلي لليلة الفرح</div>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span class="num" id="days">--</span><span class="lbl">يوم</span></div>
+        <div class="time-box"><span class="num" id="hours">--</span><span class="lbl">ساعة</span></div>
+        <div class="time-box"><span class="num" id="minutes">--</span><span class="lbl">دقيقة</span></div>
+        <div class="time-box"><span class="num" id="seconds">--</span><span class="lbl">ثانية</span></div>
+      </div>
+
+      <div class="details-box">
+        <div class="detail-row">📅 <strong id="dateLabel">الثلاثاء · 29 كانون الأول 2026</strong></div>
+        <div class="detail-row">🕔 <strong id="timeLabel">الساعة 5:00 مساءً</strong></div>
+        <div class="detail-row">📍 <strong id="venueName">قاعة يالدز — حي العدل</strong></div>
+      </div>
+
+      <div class="actions">
+        <a id="mapLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          🗺️ موقع القاعة على الخريطة
+        </a>
+        <a id="rsvpLink" class="btn btn-outline" href="#" target="_blank" rel="noopener">
+          💬 تأكيد الحضور عبر واتساب
+        </a>
+      </div>
+
+      <div class="footer-note">بحضوركم تكتمل فرحتنا وتزدان ليلتنا</div>
+      <div class="hint">يمكنك إيقاف الموسيقى أو تشغيلها من الزر بالأعلى</div>
+    </section>
+  </main>
+
+  <script>
+    const INVITATION_CONFIG = {
+      groomName: "هشام",
+      brideName: "إيمان",
+      familiesText: "تتشرف العائلتان بدعوتكم لحضور حفل حنة",
+      eventDateISO: "2026-12-29T17:00:00+03:00",
+      dateLabel: "الثلاثاء · 29 كانون الأول 2026",
+      timeLabel: "الساعة 5:00 مساءً",
+      venueName: "قاعة يالدز — حي العدل",
+      mapUrl: "https://maps.app.goo.gl/eEACYbTstbdwqmbu7",
+      whatsappNumber: "9647777655930",
+      whatsappMessage: "أؤكد حضوري لحفل حنة هشام وإيمان، وعدد المرافقين: ",
+      audioUrl: "./song.mp3",
+      audioVolume: 0.45
+    };
+
+    document.getElementById("groomName").textContent = INVITATION_CONFIG.groomName;
+    document.getElementById("brideName").textContent = INVITATION_CONFIG.brideName;
+    document.getElementById("familiesText").textContent = INVITATION_CONFIG.familiesText;
+    document.getElementById("dateLabel").textContent = INVITATION_CONFIG.dateLabel;
+    document.getElementById("timeLabel").textContent = INVITATION_CONFIG.timeLabel;
+    document.getElementById("venueName").textContent = INVITATION_CONFIG.venueName;
+    document.getElementById("mapLink").href = INVITATION_CONFIG.mapUrl;
+
+    const waText = encodeURIComponent(INVITATION_CONFIG.whatsappMessage);
+    document.getElementById("rsvpLink").href =
+      `https://wa.me/${INVITATION_CONFIG.whatsappNumber}?text=${waText}`;
+
+    const starsContainer = document.getElementById("stars");
+    for (let i = 0; i < 45; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.setProperty("--dur", (2 + Math.random() * 3.5).toFixed(2) + "s");
+      const size = (1.5 + Math.random() * 2.5).toFixed(1) + "px";
+      star.style.width = size;
+      star.style.height = size;
+      starsContainer.appendChild(star);
+    }
+
+    const targetTime = new Date(INVITATION_CONFIG.eventDateISO).getTime();
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div style="grid-column:1/-1; color:#f5dfb8; font-weight:700; padding:10px;">ألف مبروك — بدأ الحفل!</div>';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = d;
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicToggleBtn");
+    bgMusic.src = INVITATION_CONFIG.audioUrl;
+    bgMusic.volume = INVITATION_CONFIG.audioVolume;
+
+    let userInteracted = false;
+    let userMutedManually = false;
+    let audioLoadError = false;
+
+    function updateMusicButton() {
+      if (audioLoadError) {
+        musicBtn.textContent = "⚠️ تعذّر تحميل الصوت";
+        return;
+      }
+      const isPlaying = !bgMusic.paused && !bgMusic.muted;
+      musicBtn.textContent = isPlaying ? "🔊 إيقاف الصوت" : "🔇 تشغيل الصوت";
+    }
+
+    bgMusic.addEventListener("error", () => {
+      audioLoadError = true;
+      updateMusicButton();
+    });
+
+    function tryPlayMusic(unmute = false) {
+      if (userMutedManually || audioLoadError) return;
+      if (unmute) bgMusic.muted = false;
+      bgMusic.play().then(() => {
+        if (unmute) userInteracted = true;
+        updateMusicButton();
+        if (unmute) removeFirstTouchListeners();
+      }).catch(() => {
+        updateMusicButton();
+      });
+    }
+
+    function removeFirstTouchListeners() {
+      document.removeEventListener("click", onFirstTouch);
+      document.removeEventListener("touchstart", onFirstTouch);
+    }
+
+    function onFirstTouch(e) {
+      if (e.target === musicBtn || musicBtn.contains(e.target)) return;
+      if (!userInteracted && !userMutedManually) {
+        tryPlayMusic(true);
+      }
+    }
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (audioLoadError) return;
+      userInteracted = true;
+      removeFirstTouchListeners();
+
+      if (bgMusic.paused || bgMusic.muted) {
+        userMutedManually = false;
+        tryPlayMusic(true);
+      } else {
+        userMutedManually = true;
+        bgMusic.muted = true;
+        bgMusic.pause();
+        updateMusicButton();
+      }
+    }
+
+    bgMusic.load();
+    tryPlayMusic(false);
+    bgMusic.addEventListener("canplay", () => tryPlayMusic(false), { once: true });
+    window.addEventListener("load", () => tryPlayMusic(false), { once: true });
+    document.addEventListener("click", onFirstTouch);
+    document.addEventListener("touchstart", onFirstTouch, { passive: true });
+
+    // فتح الظرف يُعدّ لمسة مباشرة من المستخدم، لذلك يبدأ الصوت معها.
+    const envelopeIntro = document.getElementById("envelopeIntro");
+    const openEnvelope = document.getElementById("openEnvelope");
+    openEnvelope.addEventListener("click", () => {
+      userInteracted = true;
+      userMutedManually = false;
+      openEnvelope.classList.add("opening");
+      bgMusic.muted = false;
+      tryPlayMusic(true);
+      setTimeout(() => envelopeIntro.classList.add("opened"), 650);
+      setTimeout(() => envelopeIntro.remove(), 1450);
+    }, { once: true });
+  </script>
+</body>
+</html>
